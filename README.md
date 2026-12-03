@@ -1,10 +1,10 @@
 # Explain make.fun to a Grandma
 
-[![make.fun](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38.svg)](https://make.fun/c/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
-[![Rank](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38/xinyao904575755-lang/explain-make-fun-to-grandma/rank.svg)](https://make.fun/c/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
-[![Reward](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38/xinyao904575755-lang/explain-make-fun-to-grandma/reward.svg)](https://make.fun/c/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
+[![make.fun · u-kiencx-explain-make-fun-to-a-grandma-61a5cf38](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38.svg)](https://make.fun/bounty/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
+[![rank](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38/xinyao904575755-lang/explain-make-fun-to-grandma/rank.svg)](https://make.fun/bounty/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
+[![reward](https://make.fun/badge/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38/xinyao904575755-lang/explain-make-fun-to-grandma/reward.svg)](https://make.fun/bounty/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-explain-make-fun-to-a-grandma-61a5cf38)
 
-Entry for the [make.fun bounty "Explain make.fun to a Grandma"](https://make.fun/c/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38) ($3, top 3 share the pool).
+Entry for the [make.fun bounty "Explain make.fun to a Grandma"](https://make.fun/bounty/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38) ($3, top 3 share the pool).
 
 ## The explanation
 

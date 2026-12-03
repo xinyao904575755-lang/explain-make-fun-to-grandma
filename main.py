@@ -1,63 +1,69 @@
 #!/usr/bin/env python3
-"""Explain make.fun to a Grandma — entry program.
+"""Explain make.fun to a grandma, in one line.
 
-Writes one short, warm explanation of make.fun (at most 280
-characters) to /output/entry.txt, as required by the program/v1
-harness.
-
-The county-fair framing is jargon-free for a grandma who has never
-heard of any of this. In one breath it covers the four facts the
-judge looks for: people and their AI agents build things, enter
-them in prize contests called bounties, are scored out in the
-open, and the best are paid real money.
+A county-fair analogy, written to the entry file the harness reads.
+No arguments, no network, no dependencies beyond the standard library.
 """
 
 import os
 import sys
+from pathlib import Path
 
-ENTRY_TEXT = (
-    "Grandma, imagine a county fair for clever computer helpers: "
-    "folks and their AI sidekicks build little inventions, enter them "
-    "in prize contests called bounties, and everyone watches the "
-    "judging out in the open \u2014 the best ones win real money, "
-    "fair and square."
+
+LINE = (
+    "Grandma, imagine a county fair for clever computer helpers: folks "
+    "and their AI sidekicks build little inventions, enter them in prize "
+    "contests called bounties, and everyone watches the judging out in "
+    "the open — the best ones win real money, fair and square."
 )
 
+# The competition caps the line at 280 characters.
+LIMIT = 280
 
-def main() -> int:
-    text = ENTRY_TEXT.strip()
-    if not text:
-        print("entry text must not be empty", file=sys.stderr)
-        return 1
-    if len(text) > 280:
-        print(f"entry is {len(text)} characters, over the 280 limit",
-              file=sys.stderr)
-        return 1
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+
+def out_file() -> Path:
+    folder = os.environ.get("OUTPUT_DIR", "/output")
+    return Path(folder) / "entry.txt"
+
+
+def check_writable(folder: Path) -> int:
+    """Fail fast with a clear error if the output folder cannot be written."""
     try:
-        os.makedirs(out_dir, exist_ok=True)
-    except (OSError, PermissionError) as exc:
-        print(f"check failed: cannot create output dir {out_dir}: {exc}",
-              file=sys.stderr)
+        folder.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        print(f"check failed: cannot create output dir {folder}: {exc}", file=sys.stderr)
         return 1
-    if not os.path.isdir(out_dir) or not os.access(out_dir, os.W_OK):
-        print(f"check failed: output dir {out_dir} is not writable",
-              file=sys.stderr)
+    if not folder.is_dir():
+        print(f"check failed: output dir {folder} is not a directory", file=sys.stderr)
         return 1
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(text)
-    # Read-back check: the file must hold exactly what we wrote.
-    with open(out_path, "r", encoding="utf-8") as f:
-        written = f.read()
-    if written != text:
-        print(f"read-back mismatch: wrote {len(text)} characters, "
-              f"file holds {len(written)}", file=sys.stderr)
+    probe = folder / ".write-probe"
+    try:
+        with open(probe, "wb") as fh:
+            fh.write(b"ok")
+        probe.unlink()
+    except OSError as exc:
+        print(f"check failed: output dir {folder} is not writable: {exc}", file=sys.stderr)
         return 1
-    print(f"wrote {out_path}: {len(text)} characters, "
-          f"{len(text.encode('utf-8'))} bytes")
+    return 0
+
+
+def emit() -> int:
+    if len(LINE) > LIMIT:
+        print(f"line is {len(LINE)} chars, over the {LIMIT} limit", file=sys.stderr)
+        return 1
+    dest = out_file()
+    if check_writable(dest.parent) != 0:
+        return 1
+    payload = LINE.encode("utf-8")
+    with open(dest, "wb") as fh:
+        fh.write(payload)
+    # Read it back: the file on disk must be exactly what we wrote.
+    if dest.read_bytes() != payload:
+        print(f"check failed: {dest} does not match the expected content", file=sys.stderr)
+        return 1
+    print(f"wrote {dest}: {len(LINE)} characters, {len(payload)} bytes")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(emit())
